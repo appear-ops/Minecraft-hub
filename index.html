@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101810;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #142b19;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 2px solid #35d05b;
+}
+
+header h1 {
+    color: #48ed70;
+    font-size: 34px;
+}
+
+header p {
+    color: #c5d8c8;
+    margin-top: 5px;
+}
+
+nav {
+    background: #0b120d;
+    padding: 14px 10px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #294d30;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 7px 10px;
+    display: inline-block;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #48ed70;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #183d22, #101810);
+}
+
+.hero h2 {
+    font-size: 32px;
+    color: #55ed75;
+}
+
+.hero p {
+    color: #d1ded3;
+    margin: 12px auto;
+    max-width: 600px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #35c957;
+    color: #071109;
+    padding: 11px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+section {
+    padding: 35px 6%;
+}
+
+.section-title {
+    color: #55ed75;
+    font-size: 25px;
+    margin-bottom: 20px;
+    border-left: 4px solid #35d05b;
+    padding-left: 12px;
+}
+
+.search-box {
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #35d05b;
+    background: #17251a;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #19271c;
+    border: 1px solid #294b30;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #48ed70;
+    box-shadow: 0 0 14px #35d05b55;
+}
+
+.card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    background: #243c29;
+}
+
+.card-content {
+    padding: 16px;
+}
+
+.card h3 {
+    color: #60e87c;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #c4d1c6;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    background: #24482c;
+    color: #83f49a;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+details {
+    border-top: 1px solid #34513a;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+summary {
+    color: #61ed7d;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.steps {
+    color: #d1ded3;
+    font-size: 14px;
+    padding: 12px 0 0 18px;
+}
+
+.steps li {
+    margin-bottom: 9px;
+}
+
+.info-box {
+    background: #19271c;
+    border: 1px solid #294b30;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.info-box h3 {
+    color: #5ee879;
+    margin-bottom: 8px;
+}
+
+.info-box p, .info-box li {
+    color: #d1ded3;
+}
+
+.info-box ul {
+    padding-left: 20px;
+}
+
+footer {
+    text-align: center;
+    background: #080e09;
+    padding: 25px 12px;
+    color: #aebcaf;
+    border-top: 1px solid #294b30;
+}
+
+footer span {
+    color: #55ed75;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 28px 5%;
+    }
+
+    nav a {
+        margin: 5px 7px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⛏ Minecraft Hub</h1>
+    <p>Your Ultimate Minecraft Bedrock Guide</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#redstone">Redstone</a>
+    <a href="#builds">Builds</a>
+    <a href="#farms">Farms</a>
+    <a href="#survival">Survival</a>
+    <a href="#tips">Tips</a>
+    <a href="#knowledge">Knowledge</a>
+    <a href="#faq">FAQ</a>
+    <a href="#about">About</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to Minecraft Hub!</h2>
+    <p>
+        Learn Redstone, build amazing houses, create automatic farms
+        and become a better Minecraft player with our tutorials.
+    </p>
+    <a href="#redstone">Explore Tutorials</a>
+</div>
+
+<div class="search-box">
+    <input type="text" id="searchInput"
+    placeholder="Search tutorials...">
+</div>
+
+<!-- REDSTONE SECTION -->
+
+<section id="redstone">
+<h2 class="section-title">⚡ Redstone Tutorials</h2>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://i.pinimg.com/originals/08/93/00/08930059c57bfd98ebb6d2a1b7ff8a90.jpg" alt="Minecraft 3x3 piston door">
+<div class="card-content">
+<span class="tag">Redstone</span>
+<h3>3x3 Piston Door</h3>
+<p>Learn about a hidden piston door for your secret base.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a flat area for your door.</li>
+<li>Make a 3x3 doorway opening.</li>
+<li>Arrange sticky pistons around the doorway according to your chosen Bedrock design.</li>
+<li>Connect the pistons with redstone dust and repeaters.</li>
+<li>Add a lever or button as the input.</li>
+<li>Test the opening and closing mechanism.</li>
+<li>Cover the wiring with matching blocks.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/originals/9a/0c/b9/9a0cb9fc20f9697bd179cfeea32d2bf3.jpg" alt="Minecraft piston door design">
+<div class="card-content">
+<span class="tag">Redstone</span>
+<h3>2x2 Piston Door</h3>
+<p>Create a compact piston entrance for your Minecraft house.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a wall for the entrance.</li>
+<li>Make a 2x2 doorway.</li>
+<li>Place sticky pistons according to a Bedrock 2x2 door design.</li>
+<li>Connect the pistons using redstone components.</li>
+<li>Add a button or lever.</li>
+<li>Test the mechanism.</li>
+<li>Decorate the entrance to hide the mechanism.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.sstatic.net/Z01U1.png" alt="Minecraft redstone wiring">
+<div class="card-content">
+<span class="tag">Redstone</span>
+<h3>Hidden Redstone Entrance</h3>
+<p>Make a secret entrance that blends into your base wall.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a wall or mountain for your secret entrance.</li>
+<li>Plan where the hidden doorway will be.</li>
+<li>Place the pistons for your chosen hidden-door design.</li>
+<li>Connect the redstone circuit.</li>
+<li>Place a hidden button or lever in a convenient location.</li>
+<li>Test the entrance before covering the wiring.</li>
+<li>Decorate the wall so the entrance is less noticeable.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/736x/c8/29/36/c82936695f65434b627579475d264ca3.jpg" alt="Minecraft redstone machine">
+<div class="card-content">
+<span class="tag">Redstone</span>
+<h3>Redstone Clock</h3>
+<p>Learn how a repeating redstone signal works.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a safe space for your circuit.</li>
+<li>Place two repeaters facing each other in a loop.</li>
+<li>Connect them with redstone dust.</li>
+<li>Set the repeater delay.</li>
+<li>Activate the circuit briefly with a redstone signal.</li>
+<li>Check whether the signal repeats correctly.</li>
+<li>Connect it to a suitable redstone machine.</li>
+</ol>
+</details>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- BUILDS SECTION -->
+
+<section id="builds">
+<h2 class="section-title">🏠 Minecraft Building Tutorials</h2>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://cdn2.fptshop.com.vn/unsafe/nha_minecraft_hien_dai_3_eb42df3e82.jpg" alt="Minecraft modern house">
+<div class="card-content">
+<span class="tag">Building</span>
+<h3>Modern Minecraft House</h3>
+<p>Build a stylish modern house with glass and concrete.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a flat building area.</li>
+<li>Make the foundation using white concrete.</li>
+<li>Build the walls using concrete and wooden planks.</li>
+<li>Add large glass windows.</li>
+<li>Create a second floor if you want more space.</li>
+<li>Add stairs, doors and lighting.</li>
+<li>Decorate the interior with furniture and plants.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://img.youtube.com/vi/bglyizj2TDg/maxresdefault.jpg" alt="Minecraft medieval castle">
+<div class="card-content">
+<span class="tag">Building</span>
+<h3>Medieval Castle</h3>
+<p>Create a medieval castle with towers and stone walls.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a large building area.</li>
+<li>Mark the castle boundaries.</li>
+<li>Build the main walls using stone bricks.</li>
+<li>Create towers at the corners.</li>
+<li>Add a large entrance gate.</li>
+<li>Build the interior rooms.</li>
+<li>Add lanterns, paths and decorations.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://staticc.sportskeeda.com/editor/2023/04/a8fd1-16814385195693-1920.jpg?w=840" alt="Minecraft survival starter house">
+<div class="card-content">
+<span class="tag">Building</span>
+<h3>Survival Starter House</h3>
+<p>A simple starter house for your survival world.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Collect wood, stone and other basic materials.</li>
+<li>Choose a safe location.</li>
+<li>Build a small foundation.</li>
+<li>Make walls using wood and stone.</li>
+<li>Add a roof and a door.</li>
+<li>Place a bed, crafting table and furnace.</li>
+<li>Light the area around your house.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.minecraft.net/content/dam/community/fy22/tutorials/8-starterhouses/StarterHouses_Banner.png" alt="Minecraft treehouse">
+<div class="card-content">
+<span class="tag">Building</span>
+<h3>Treehouse Build</h3>
+<p>Build a beautiful wooden treehouse among the leaves.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Find a large tree or grow your own tree.</li>
+<li>Build a wooden platform around the trunk.</li>
+<li>Add fences around the platform.</li>
+<li>Create walls using wooden planks.</li>
+<li>Add a roof and windows.</li>
+<li>Build a ladder or staircase.</li>
+<li>Add lanterns, chests and decorations.</li>
+</ol>
+</details>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FARMS SECTION -->
+
+<section id="farms">
+<h2 class="section-title">🌾 Automatic Farm Tutorials</h2>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://staticg.sportskeeda.com/editor/2023/07/a9e04-16901792844781-1920.jpg" alt="Minecraft wheat farm">
+<div class="card-content">
+<span class="tag">Farm</span>
+<h3>Wheat Farm</h3>
+<p>Learn how to grow and collect wheat in Minecraft.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a flat area near water.</li>
+<li>Make a small field using a hoe.</li>
+<li>Place water nearby to hydrate the farmland.</li>
+<li>Plant wheat seeds.</li>
+<li>Wait for the crops to grow.</li>
+<li>Harvest the wheat when fully grown.</li>
+<li>Replant seeds for the next harvest.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://staticg.sportskeeda.com/editor/2025/04/29082-17459221374085-1920.jpg" alt="Minecraft automatic farm">
+<div class="card-content">
+<span class="tag">Farm</span>
+<h3>Automatic Crop Farm</h3>
+<p>Learn the basic idea behind an automatic crop farm.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a flat area for the farm.</li>
+<li>Prepare farmland and a water source.</li>
+<li>Plant the crops you want to grow.</li>
+<li>Plan a collection area using hoppers and chests.</li>
+<li>Use a suitable Bedrock-compatible collection design.</li>
+<li>Test the farm and check item collection.</li>
+<li>Make sure the farm has enough light.</li>
+</ol>
+</details>
+</div>
+</div>
+
+<div class="card">
+<img src="https://i.pinimg.com/originals/54/b4/1e/54b41e197fbe39afed00ec12a08d20b1.jpg" alt="Minecraft animal farm">
+<div class="card-content">
+<span class="tag">Farm</span>
+<h3>Animal Farm</h3>
+<p>Make a farm to keep and breed your animals.</p>
+<details>
+<summary>View Step-by-Step Tutorial</summary>
+<ol class="steps">
+<li>Choose a safe area for your animals.</li>
+<li>Build a fenced enclosure.</li>
+<li>Add a gate for easy access.</li>
+<li>Bring animals into the enclosure.</li>
+<li>Provide the correct food for each animal.</li>
+<li>Keep enough space for the animals.</li>
+<li>Add lighting and a nearby storage chest.</li>
+</ol>
+</details>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- SURVIVAL SECTION -->
+
+<section id="survival">
+<h2 class="section-title">🌲 Minecraft Survival Guides</h2>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://i.pinimg.com/originals/ab/fe/6f/abfe6f642c5e54a9e1f7b39df13ba204.jpg" alt="Minecraft survival base">
+<div class="card-content">
+<span class="tag">Survival</span>
+<h3>Your First Day in Survival</h3>
+<p>Learn the basic things to do when starting a new world.</p>
+<details>
+<summary>View Step-by-Step Guide</summary>
+<ol class="steps">
+<li>Collect wood from nearby trees.</li>
+<li>Make a crafting table.</li>
+<li>Create basic wooden tools.</li>
+<li>Collect stone and upgrade your tools.</li>
+<li>Find food from safe sources.</li>
+<li>Build a small shelter before night.</li>
+<li>Place a bed when you have the required materials.</li>
+<li>Keep a torch near your shelter.</li>
+</ol>
+</details>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- TIPS SECTION -->
+
+<section id="tips">
+<h2 class="section-title">💡 Minecraft Tips & Tricks</h2>
+
+<div class="info-box">
+<h3>1. Keep Your Inventory Organized</h3>
+<p>Keep important tools, food and building blocks in easy-to-reach slots.</p>
+</div>
+
+<div class="info-box">
+<h3>2. Use Torches</h3>
+<p>Light up your base and nearby areas to make them safer.</p>
+</div>
+
+<div class="info-box">
+<h3>3. Carry Extra Food</h3>
+<p>Keep enough food in your inventory when exploring.</p>
+</div>
+
+<div class="info-box">
+<h3>4. Store Your Items</h3>
+<p>Use chests to organize blocks, tools, resources and rare items.</p>
+</div>
+
+<div class="info-box">
+<h3>5. Make a Safe Base</h3>
+<p>Build a protected base with lighting, doors and storage.</p>
+</div>
+</section>
+
+<!-- KNOWLEDGE SECTION -->
+
+<section id="knowledge">
+<h2 class="section-title">📚 Minecraft Knowledge</h2>
+
+<div class="info-box">
+<h3>What is Redstone?</h3>
+<p>Redstone is a Minecraft resource used to create circuits, doors, machines and automatic systems.</p>
+</div>
+
+<div class="info-box">
+<h3>What is Survival Mode?</h3>
+<p>Survival Mode is a game mode where players collect resources, craft items, explore and build while managing health and hunger.</p>
+</div>
+
+<div class="info-box">
+<h3>What is Creative Mode?</h3>
+<p>Creative Mode gives players access to building blocks and items, making it useful for designing large builds.</p>
+</div>
+
+<div class="info-box">
+<h3>What are Farms?</h3>
+<p>Farms help players collect food and other resources. Some farms are manual, while others use Redstone or game mechanics.</p>
+</div>
+
+<div class="info-box">
+<h3>What is Minecraft Bedrock?</h3>
+<p>Minecraft Bedrock is an edition available on platforms including mobile devices, consoles and Windows.</p>
+</div>
+</section>
+
+<!-- FAQ SECTION -->
+
+<section id="faq">
+<h2 class="section-title">❓ Frequently Asked Questions</h2>
+
+<div class="info-box">
+<details>
+<summary>Is Minecraft Hub free to use?</summary>
+<p>Yes! You can explore the tutorials and guides on this website for free.</p>
+</details>
+</div>
+
+<div class="info-box">
+<details>
+<summary>Are these tutorials for Minecraft Bedrock?</summary>
+<p>The website focuses on Bedrock-friendly ideas. Always check the design and game version before building a complicated mechanism.</p>
+</details>
+</div>
+
+<div class="info-box">
+<details>
+<summary>Can beginners use these guides?</summary>
+<p>Yes! The guides are written with beginners in mind.</p>
+</details>
+</div>
+
+<div class="info-box">
+<details>
+<summary>Can I use these builds in Survival Mode?</summary>
+<p>Many builds can be made in Survival Mode if you collect the required materials.</p>
+</details>
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+<h2 class="section-title">👋 About Minecraft Hub</h2>
+
+<div class="info-box">
+<h3>About Us</h3>
+<p>
+Welcome to Minecraft Hub! This website is made for Minecraft players
+who want to learn building, Redstone, farming and survival skills.
+Our goal is to make Minecraft tutorials simple and easy to understand.
+</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 <span>Minecraft Hub</span></p>
+<p>Made for Minecraft lovers ❤️</p>
+</footer>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".card");
+
+searchInput.addEventListener("input", function() {
+    const searchText = this.value.toLowerCase();
+
+    cards.forEach(function(card) {
+        const cardText = card.innerText.toLowerCase();
+
+        if (cardText.includes(searchText)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
